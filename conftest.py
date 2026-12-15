@@ -1,5 +1,5 @@
 from pathlib import Path
-
+import os
 import pytest
 from selenium import webdriver
 
@@ -8,7 +8,12 @@ from checkout_page import CheckoutPage
 
 @pytest.fixture
 def browser():
-    driver = webdriver.Chrome()
+    options = webdriver.ChromeOptions()
+    headless = os.getenv("HEADLESS", "false").lower() == "true"
+    if headless:
+        options.add_argument("--headless=new")
+
+    driver = webdriver.Chrome(options=options)
     try:
         yield driver
     finally:
