@@ -1,0 +1,18 @@
+<html lang="en">
+<head>
+    <title>Checkout</title>
+</head>
+<body>
+    <h1>Checkout</h1>
+    <button id="place-order" onclick="placeOrder()">
+        Place Order
+    </button>
+    <p id="status">Ready to order</p>
+    <script>
+        function placeOrder() {
+            document.getElementById("status").textContent =
+                "Order confirmed";
+        }
+    </script>
+</body>
+</html>
