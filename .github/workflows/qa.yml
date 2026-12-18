@@ -34,4 +34,14 @@ jobs:
       - name: Verify chrome installation
         run: google-chrome --version
       - name: Execute selenium tests
-        run: python -m pytest -v test_checkout.py
+        run: python -m pytest -v test_checkout.py --junitxml=reports/selenium-results.xml
+      - name: Upload Selenium test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-test-evidence
+          path: |
+            reports/
+            screenshots/
+          retention-days: 7
+          if-no-files-found: warn

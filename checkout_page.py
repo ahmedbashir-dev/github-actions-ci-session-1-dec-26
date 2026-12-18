@@ -15,3 +15,6 @@ class CheckoutPage:
 
     def status(self):
         return self.driver.find_element(*self.STATUS_MESSAGE).text
+
+    def take_screenshot(self, filename):
+        self.driver.save_screenshot(filename)
