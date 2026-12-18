@@ -7,7 +7,6 @@ from checkout_page import CheckoutPage
 
 def test_checkout(browser, checkout):
     checkout.place_order()
-    checkout.take_screenshot("checkout.png")
     assert checkout.status() == "Order confirmed"
 
 
