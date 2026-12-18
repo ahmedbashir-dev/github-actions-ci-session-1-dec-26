@@ -1,12 +1,6 @@
-import time
-from pathlib import Path
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-from checkout_page import CheckoutPage
-
-
 def test_checkout(browser, checkout):
     checkout.place_order()
+    unused_var = 45
     assert checkout.status() == "Order confirmed"
 
 
