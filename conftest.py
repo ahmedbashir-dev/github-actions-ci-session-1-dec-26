@@ -1,6 +1,7 @@
-from pathlib import Path
 import os
 import re
+from pathlib import Path
+
 import pytest
 from selenium import webdriver
 
@@ -46,6 +47,5 @@ def pytest_runtest_makereport(item, call):
                 print(f"Screenshot Saved: {screenshot_path}")
             else:
                 print("Screenshot could not be saved")
-        except Exception as error:
+        except OSError as error:
             print(f"Screenshot capture failed: ${error}")
-
